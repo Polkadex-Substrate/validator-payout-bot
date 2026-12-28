@@ -29,3 +29,12 @@ See the [operator guide](payout-bot/README.md) for Docker, fee limits, monitorin
 ## Origin
 
 Extracted from [pdexplorer at fd7a28a](https://github.com/Polkadex-Substrate/pdexplorer/tree/fd7a28a1ea791f14267e261352c271c2272b2ca0) with the persistence and restart fixes from [PR #225](https://github.com/Polkadex-Substrate/pdexplorer/pull/225). The offline tests use a recorded Polkadex runtime 394 metadata fixture and a simulated provider.
+
+## License
+
+The standalone bot is licensed under the [GNU General Public License, version 3 only](./LICENSE)
+(`GPL-3.0-only`). It comes without warranty. The [NOTICE](./NOTICE) preserves the MIT
+notice for the original Explorer code and describes the changes.
+
+If you redistribute a built image, include the notices and provide the corresponding
+source for that version as required by the GPL. Dependencies retain their own terms.
