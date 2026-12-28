@@ -216,11 +216,15 @@ describe('payout bot folder (spec 2.1)', () => {
             }
         }
     });
-    test('the Dockerfile copies only package files, the payout helper and bot source, and runs as a non-root user', () => {
+    test('the non-root image copies only package files, licenses and bot sources', () => {
         const df = read('payout-bot/Dockerfile');
         assert.match(df, /^FROM node:22/m);
+        for (const name of ['LICENSE', 'NOTICE']) {
+            assert.ok(read('.dockerignore').split('\n').includes('!' + name), name + ' missing from build context');
+            assert.ok(read(name).length > 0);
+        }
         const copies = [...df.matchAll(/^COPY\s+(.+)$/gm)].map(m => m[1].trim().split(/\s+/).filter(p => !p.startsWith('--')).slice(0, -1)).flat();
-        assert.deepEqual(copies.sort(), ['lib/payout-split.js', 'package-lock.json', 'package.json', 'payout-bot/*.js'].sort());
+        assert.deepEqual(copies.sort(), ['LICENSE', 'NOTICE', 'lib/payout-split.js', 'package-lock.json', 'package.json', 'payout-bot/*.js'].sort());
         assert.match(df, /^USER\s+(?!root\b)\S+/m);
         assert.match(df, /^ENTRYPOINT \["node","payout-bot\/index\.js"\]$/m);
     });

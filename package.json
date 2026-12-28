@@ -1,6 +1,7 @@
 {
   "name": "validator-payout-bot",
   "version": "1.0.0",
+  "license": "GPL-3.0-only",
   "private": true,
   "description": "Run Polkadex staking payouts for an explicit list of validator stashes",
   "type": "module",
