@@ -1,0 +1,12 @@
+# Never commit a real config, a key or the bot's state.
+payout-bot.config.json
+*.key
+*.pass
+*.status.json
+*.status.json.lock
+*.status.json.tmp-*
+
+node_modules/
+.env*
+*.log
+.DS_Store

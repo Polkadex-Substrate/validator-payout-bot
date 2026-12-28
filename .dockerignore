@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!lib/
+lib/*
+!lib/payout-split.js
+!payout-bot/
+payout-bot/*
+!payout-bot/*.js
+!payout-bot/Dockerfile
